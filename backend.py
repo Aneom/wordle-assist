@@ -14,8 +14,10 @@ def get_full_en_word_txt(txt_save_path: str) -> str:
         os.makedirs(txt_save_path, exist_ok=True)
 
         # get file from github
-        print('Retrieving file from github...')
+        print('Retrieving English words list from github...')
         url = r'https://raw.githubusercontent.com/dwyl/english-words/refs/heads/master/words_alpha.txt'
+        # Thank you "dwyl" for providing a large English dictionary for free!
+        # https://github.com/dwyl/english-words
         r = requests.get(url)
         words_txt = r.text
 
@@ -116,11 +118,14 @@ def test() -> None:
     Just a testing function\n
     (wordle word was 'PETAL')
     """
+
     full_word_path: str = get_full_en_word_txt(PATH_ASSETS)
     flw_set = get_five_word_set(full_word_path, PATH_ASSETS)
 
-    print(flw_set, len(flw_set), sep='\n')
+    # print(flw_set, len(flw_set), sep='\n')
 
+    print('According to Google, the best words to start Wordle include those that contain the most common letters, such as vowels (A, E, I, O, U) and common consonants (R, S, T). Highly recommended starting words include CRANE, SLATE, and TRACE')
+    
     ## I opened with TRACE
     fs = letter_ban(flw_set, 'rc')
     fs = word_contains_letters_not_in_idxs(fs, 'tae', [0,2,4])
